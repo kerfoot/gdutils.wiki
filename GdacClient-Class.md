@@ -1,8 +1,10 @@
 > [Wiki](https://github.com/kerfoot/gdutils/wiki) ▸ **Gdac Client Class**
 
 # GdacClient Class
++ [Instantiation](#instantiation)
 + [Methods]()
     + [search_datasets()](#search_datasets)
+    + [get_glider_datasets()](#get_glider_datasets)
     + [get_deployments_calendar()](#get_deployments_calendar)
     + [get_glider_days_calendar()](#get_glider_days_calendar)
     + [get_profiles_calendar()](#get_profiles_calendar)
@@ -29,22 +31,149 @@
     + [e](#e)
     + [last_request](#last_request)
 
+## Instantiation
+
+Create an instance of the client using:
+
+    > client = GdacClient()
+
 ## Methods
 
 ### _search_datasets_
 [top](#gdacclient-class)
+
+Advanced search of the ERDDAP server for glider datasets.  All real-time datasets are returned if no arguments are specified.  Use the search_for='SEARCH_PARAMETER' argument for a free text search, i.e.:
+
+    client.search_datasets(search_for='ru28')
+
+or a dictionary of any/all of the following keys mapped to a value:
+
++ standard_name
++ min_lon
++ max_lon
++ min_lat
++ max_lat
++ min_time
++ max_time
+
+i.e.:
+
+    > kw = {'min_lon': -72.0,
+            'max_lon': -69.0,
+            'min_lat': 38.0,
+            'max_lat': 41.0,
+            'min_time': '2016-07-10T00:00:00Z',
+            'max_time': '2017-02-10T00:00:00Z',
+      }
+
+    > client.search_datasets(**kw)
+ 
+The results of the search are stored in [client.datasets_info](#datasets_info).  Only the datasets returned by the search are available for subsequent methods.
+
+### _get_glider_datasets_
+[top](#gdacclient-class)
+
+Returns a DataFrame containing the dataset summary for each dataset gathered by the specified glider name:
+
+    > client.get_glider_datasets('ru29')
+    glider          dataset_id   wmo_id  ...     lon_max num_profiles  days
+    0   ru29  ru29-20150623T1046  3801501  ...   13.591760          542   282
+    1   ru29  ru29-20161105T0131  5801907  ...  115.174304          986   237
+    2   ru29  ru29-20180812T0220  2801900  ...   82.981280          957    82
+    3   ru29  ru29-20190906T1535  4802960  ...  -63.409517          484    26
+    4   ru29  ru29-20191010T1932  4802960  ...  -63.376345          354    21
+
+    > client.get_glider_datasets('ru29').info()
+    <class 'pandas.core.frame.DataFrame'>
+    RangeIndex: 5 entries, 0 to 4
+    Data columns (total 13 columns):
+    #   Column          Non-Null Count  Dtype
+    ---  ------          --------------  -----
+    0   glider          5 non-null      object
+    1   dataset_id      5 non-null      object
+    2   wmo_id          5 non-null      object
+    3   start_date      5 non-null      datetime64[ns, UTC]
+    4   end_date        5 non-null      datetime64[ns, UTC]
+    5   deployment_lat  5 non-null      float64
+    6   deployment_lon  5 non-null      float64
+    7   lat_min         5 non-null      float64
+    8   lat_max         5 non-null      float64
+    9   lon_min         5 non-null      float64
+    10  lon_max         5 non-null      float64
+    11  num_profiles    5 non-null      int64
+    12  days            5 non-null      int64
+    dtypes: datetime64[ns, UTC](2), float64(6), int64(2), object(3)
+    memory usage: 648.0+ bytes
+
 ### _get_deployments_calendar_
 [top](#gdacclient-class)
+
+Returns a DataFrame containing the number of deployments per month (__columns__) for every year (__index__) spanning the search results.  If a year is specified, the DataFrame contains the number of deployments per day (__columns__) for each month (__index__) in the year.
+
 ### _get_glider_days_calendar_
 [top](#gdacclient-class)
+
+Returns a DataFrame containing the number of glider days per month (__columns__) for every year (__index__) spanning the search results.  If a year is specified, the DataFrame contains the number of glider days per day (__columns__) for each month (__index__) in the year.
+
 ### _get_profiles_calendar_
 [top](#gdacclient-class)
+
+Returns a DataFrame containing the number of profiles per month (__columns__) for every year (__index__) spanning the search results.  If a year is specified, the DataFrame contains the number of profiles per day (__columns__) for each month (__index__) in the year.
+
 ### _get_dataset_info_
 [top](#gdacclient-class)
+
+Shortcut method to return the entry from [client.datasets_info](#datasets_info) corresponding the specified dataset_id:
+
+    > client.get_dataset_info('ru29-20191010T1932')
+                    0
+    subset          https://gliders.ioos.us/erddap/tabledap/ru29-2...
+    tabledap        https://gliders.ioos.us/erddap/tabledap/ru29-2...
+    make_a_graph    https://gliders.ioos.us/erddap/tabledap/ru29-2...
+    files           NaN
+    title           ru29-20191010T1932
+    summary         The Challenger Glider Mission is a re-creation...
+    fgdc            https://gliders.ioos.us/erddap/metadata/fgdc/x...
+    iso_19115       https://gliders.ioos.us/erddap/metadata/iso191...
+    info            https://gliders.ioos.us/erddap/info/ru29-20191...
+    background_info http://data.ioos.us/gliders/erddap/
+    rss             https://gliders.ioos.us/erddap/rss/ru29-201910...
+    email           https://gliders.ioos.us/erddap/subscriptions/a...
+    institution     Rutgers University
+    dataset_id      ru29-20191010T1932
+
 ### _get_dataset_profiles_
 [top](#gdacclient-class)
+
+Fetch the metadata for each profile contained in the dataset identified by the dataset id:
+
+    > client.get_dataset_profiles('ru29-20191010T1932')
+                                latitude  longitude  profile_id   wmo_id
+    time
+    2019-10-10 19:45:37+00:00   18.171043 -64.848941           1  4802960
+    2019-10-10 20:03:08+00:00   18.170882 -64.845457           2  4802960
+    2019-10-10 20:47:21+00:00   18.166601 -64.842627           3  4802960
+    2019-10-10 21:22:49+00:00   18.162487 -64.837479           4  4802960
+    2019-10-10 22:25:05+00:00   18.156485 -64.831613           5  4802960
+    ...        ...         ...      ...
+    2019-10-31 03:26:33+00:00   18.008547 -63.912657         348 4802960
+    2019-10-31 04:53:32+00:00   18.001090 -63.927981         349 4802960
+    2019-10-31 06:44:49+00:00   17.990821 -63.949235         352 4802960
+    2019-10-31 08:10:10+00:00   17.983430 -63.964960         353 4802960
+    [353 rows x 4 columns]
+
 ### _get_dataset_time_coverage_
 [top](#gdacclient-class)
+
+Get the start date, end date and wmo id (if specified) for the dataset specified by the dataset id:
+
+    > client.get_dataset_time_coverage('ru29-20191010T1932')
+    dataset_id          sp028-20141210T1741
+    start_date    2014-12-10 19:01:45+00:00
+    end_date      2015-03-31 15:35:26+00:00
+    wmo_id                          4801524
+    Name: 371, dtype: object
+
 ### _get_dataset_time_series_
 [top](#gdacclient-class)
 ### _plot_yearly_totals_
@@ -56,16 +185,73 @@
 
 ### _datasets_info_
 [top](#gdacclient-class)
+
+Pandas DataFrame containing results from the ERDDAP server's advanced search:
+
+    client.datasets_info.info()
+    <class 'pandas.core.frame.DataFrame'>
+    RangeIndex: 671 entries, 0 to 670
+    Data columns (total 14 columns):
+    #   Column           Non-Null Count  Dtype
+    ---  ------           --------------  -----
+    0   subset           671 non-null    object
+    1   tabledap         671 non-null    object
+    2   make_a_graph     671 non-null    object
+    3   files            0 non-null      float64
+    4   title            671 non-null    object
+    5   summary          671 non-null    object
+    6   fgdc             671 non-null    object
+    7   iso_19115        671 non-null    object
+    8   info             671 non-null    object
+    9   background_info  671 non-null    object
+    10  rss              671 non-null    object
+    11  email            671 non-null    object
+    12  institution      671 non-null    object
+    13  dataset_id       671 non-null    object
+    dtypes: float64(1), object(13)
+    memory usage: 73.5+ KB
+
 ### _datasets_summaries_
 [top](#gdacclient-class)
+
+Pandas DataFrame containing the summary of each dataset returned by [client.search_datasets()](#search_datasets):
+
+    client.datasets_summaries.info()
+    <class 'pandas.core.frame.DataFrame'>
+    RangeIndex: 557 entries, 0 to 556
+    Data columns (total 13 columns):
+    #   Column          Non-Null Count  Dtype
+    ---  ------          --------------  -----
+    0   glider          557 non-null    object
+    1   dataset_id      557 non-null    object
+    2   wmo_id          557 non-null    object
+    3   start_date      557 non-null    datetime64[ns, UTC]
+    4   end_date        557 non-null    datetime64[ns, UTC]
+    5   deployment_lat  557 non-null    float64
+    6   deployment_lon  557 non-null    float64
+    7   lat_min         557 non-null    float64
+    8   lat_max         557 non-null    float64
+    9   lon_min         557 non-null    float64
+    10  lon_max         557 non-null    float64
+    11  num_profiles    557 non-null    int64
+    12  days            557 non-null    int64
+    dtypes: datetime64[ns, UTC](2), float64(6), int64(2), object(3)
+    memory usage: 56.7+ KB
+
 ### _datasets_profiles_
 [top](#gdacclient-class)
 ### _datasets_days_
 [top](#gdacclient-class)
 ### _dataset_ids_
 [top](#gdacclient-class)
+
+List of all ERDDAP dataset ids for each dataset returned by [client.search_datasets()](#search_datasets).
+
 ### _gliders_
 [top](#gdacclient-class)
+
+List of all gliders for which there is at least one dataset.
+
 ### _profiles_per_yyyymmdd_
 [top](#gdacclient-class)
 ### _profiles_per_year_
