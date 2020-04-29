@@ -2,7 +2,7 @@
 
 # GdacClient Class
 + [Methods]()
-    + [search_datasets()]()
+    + [search_datasets()](#search_datasets)
     + [get_deployments_calendar()]()
     + [get_glider_days_calendar()]()
     + [get_profiles_calendar()]()
