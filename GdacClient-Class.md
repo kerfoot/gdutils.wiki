@@ -176,10 +176,53 @@ Get the start date, end date and wmo id (if specified) for the dataset specified
 
 ### _get_dataset_time_series_
 [top](#gdacclient-class)
+
 ### _plot_yearly_totals_
 [top](#gdacclient-class)
+
+Display bar chart plots of total number of datasets, glider days and profiles, grouped by year:
+
+    > client.plot_yearly_totals()
+    > plt.show()
+
+![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/yearly_totals.png)
+
 ### _plot_datasets_calendar_
 [top](#gdacclient-class)
+
+Display the total number of datasets, glider days or profiles, grouped by year and month.
+
+    > ax = client.plot_datasets_calendar(calendar_type='datasets')
+    > plt.show()
+
+![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/datasets_calendar.png)
+
+    > ax = client.plot_datasets_calendar(calendar_type='days')
+    > plt.show()
+
+![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/days_calendar.png)
+
+    > ax = client.plot_datasets_calendar(calendar_type='profiles')
+    > plt.show()
+
+![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/profiles_calendar.png)
+
+You can also create the same image types as above but specify the year, i.e.: 2018:
+
+    > ax = client.plot_datasets_calendar(calendar_type='datasets', year=2018)
+    > plt.show()
+
+![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/datasets_in_year.png)
+
+    > ax = client.plot_datasets_calendar(calendar_type='days', year=2018)
+    > plt.show()
+
+![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/glider_days_in_year.png)
+
+    > ax = client.plot_datasets_calendar(calendar_type='profiles', year=2018)
+    > plt.show()
+
+![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/profiles_in_year.png)
 
 ## Properties
 
