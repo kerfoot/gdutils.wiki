@@ -14,6 +14,7 @@
     + [get_dataset_time_series()](#get_dataset_time_series)
     + [plot_yearly_totals()](#plot_yearly_totals)
     + [plot_datasets_calendar()](#plot_datasets_calendar)
+    + [plot_dataset_profiles_calendar()](#plot_dataset_profiles_calendar)
 + [Properties]()
     + [datasets_info](#datasets_info)
     + [datasets_summaries](#datasets_summaries)
@@ -223,6 +224,17 @@ You can also create the same image types as above but specify the year, i.e.: 20
     > plt.show()
 
 ![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/profiles_in_year.png)
+
+### _plot_dataset_profiles_calendar_
+[top](#gdacclient-class)
+
+Plot the heatmap profiles/day calendar for the specified dataset:
+
+    > client.plot_dataset_profiles_calendar('ru29-20161105T0131')
+    > plt.show()
+
+![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/dataset_profiles.png)
+
 
 ## Properties
 
