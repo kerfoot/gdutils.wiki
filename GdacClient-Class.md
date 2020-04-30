@@ -2,7 +2,7 @@
 
 # GdacClient Class
 + [Instantiation](#instantiation)
-+ [Methods]()
++ [Methods](#methods)
     + [search_datasets()](#search_datasets)
     + [get_glider_datasets()](#get_glider_datasets)
     + [get_deployments_calendar()](#get_deployments_calendar)
@@ -15,7 +15,7 @@
     + [plot_yearly_totals()](#plot_yearly_totals)
     + [plot_datasets_calendar()](#plot_datasets_calendar)
     + [plot_dataset_profiles_calendar()](#plot_dataset_profiles_calendar)
-+ [Properties]()
++ [Properties](#properties)
     + [datasets_info](#datasets_info)
     + [datasets_summaries](#datasets_summaries)
     + [datasets_profiles](#datasets_profiles)
