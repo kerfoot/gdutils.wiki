@@ -38,8 +38,6 @@ Be patient, the search may take a few minutes if you're grabbing all of the data
     > client
     <GdacClient(server='https://gliders.ioos.us/erddap', response='csv', num_datasets=557)>
 
-Here we see we have access to 557 real-time datasets.
-
-
+Here we see we have access to 557 real-time datasets.  The majority of the [properties](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#properties) and non-plotting [methods](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#methods) return either a Pandas DataFrame or Series, which allows for quick slicing, dicing and indexing using normal Pandas kung fu.
 
 ## Visualizing Results
