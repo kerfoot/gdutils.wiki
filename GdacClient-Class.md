@@ -233,8 +233,7 @@ Plot the heatmap profiles/day calendar for the specified dataset:
     > client.plot_dataset_profiles_calendar('ru29-20161105T0131')
     > plt.show()
 
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/dataset_profiles.png)
-
+![dataset profiles](https://github.com/kerfoot/gdutils/blob/master/img/dataset_profiles.png)
 
 ## Properties
 
