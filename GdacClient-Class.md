@@ -1,4 +1,4 @@
-> [Wiki](https://github.com/kerfoot/gdutils/wiki) ▸ **Gdac Client Class**
+> [Wiki](https://github.com/kerfoot/gdutils/wiki) ▸ **GdacClient Class**
 
 # GdacClient Class
 + [Instantiation](#instantiation)
