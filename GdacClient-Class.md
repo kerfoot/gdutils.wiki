@@ -37,6 +37,8 @@ Create an instance of the client using:
 
     > client = GdacClient()
 
+You are now connected to the server but you need to perform a dataset search in order to work with one or more datasets.  This is accomplished via the [search_datasets()](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#search_datasets) method.  This method performs an ERDDAP advanced search to find either all of the datasets on the server or a subset meeting a particular criteria (time bounds, text search, bounding box, etc.).
+
 ## Methods
 
 ### _search_datasets_
