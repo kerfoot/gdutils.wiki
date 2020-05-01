@@ -7,7 +7,7 @@ Quick start guide for getting up and running...
 # Contents
 + [Installation](#installation)
 + [Querying Glider DAC Datasets](#querying-glider-dac-datasets)
-+ [Visualizing Results](#visualizing-results)
++ [Visualizing Results](#visualizing-search-results)
 
 ## Installation
 
