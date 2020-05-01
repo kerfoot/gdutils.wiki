@@ -278,8 +278,14 @@ Pandas DataFrame containing results from the ERDDAP server's advanced search alo
 
 ### _datasets_profiles_
 [top](#gdacclient-class)
+
+DataFrame containing daily profile counts for each dataset, indexed by date.
+
 ### _datasets_days_
 [top](#gdacclient-class)
+
+DataFrame containing values of 1 for days each dataset includes, indexed by date.
+
 ### _dataset_ids_
 [top](#gdacclient-class)
 
@@ -292,19 +298,90 @@ List of all gliders for which there is at least one dataset.
 
 ### _profiles_per_yyyymmdd_
 [top](#gdacclient-class)
+
+Series containing cumulative profile counts for all searched datasets, grouped by day:
+
+    > client.profiles_per_yyyymmdd
+    2009-05-17     20.0
+    2009-05-18     47.0
+    2009-05-19     51.0
+    2009-05-20     25.0
+    2009-05-21     24.0
+                  ...
+    2020-04-26    251.0
+    2020-04-27    220.0
+    2020-04-28    249.0
+    2020-04-29    253.0
+    2020-04-30    249.0
+    Length: 3139, dtype: float64
+
 ### _profiles_per_year_
 [top](#gdacclient-class)
+
+Series containing cumulative profile counts for all searched datasets, grouped by year:
+
+    > client.profiles_per_year
+    2009      3067.0
+    2010      8518.0
+    2011      7833.0
+    2012      8919.0
+    2013     43190.0
+    2014     49945.0
+    2015    120639.0
+    2016    154070.0
+    2017    104623.0
+    2018    195226.0
+    2019    162050.0
+    2020     34505.0
+    dtype: float64
+
 ### _glider_days_per_yyyymmdd_
 [top](#gdacclient-class)
+
+Same as client.[profiles_per_yyyymmdd](#profiles_per_yyyymmdd) but for glider days.
+
 ### _glider_days_per_year_
 [top](#gdacclient-class)
+
+Same as client.[profiles_per_year](#profiles_per_year) but for glider days.
+
 ### _deployments_per_yyyymmdd_
 [top](#gdacclient-class)
+
+Same as client.[profiles_per_yyyymmdd](#profiles_per_yyyymmdd) but for deployments.
+
 ### _deployments_per_year_
 [top](#gdacclient-class)
+
+Same as client.[profiles_per_year](#profiles_per_year) but for deployments.
+
 ### _yearly_counts_
 [top](#gdacclient-class)
+
+DataFrame containing all year counts:
+
+    > client.yearly_counts
+          deployments  glider days  profiles
+    year
+    2009            4           75      3067
+    2010            6          181      8518
+    2011           16          249      7833
+    2012            7          180      8919
+    2013           16          481     43190
+    2014           38         2411     49945
+    2015           87         5577    120639
+    2016          103         6074    154070
+    2017           99         6101    104623
+    2018          123         7091    195226
+    2019          105         6611    162050
+    2020           35         1473     34505
+
 ### _e_
 [top](#gdacclient-class)
+
+The [erddapy](https://ioos.github.io/erddapy/).ERDDAP client used to create the ERDDAP API calls.
+
 ### _last_request_
 [top](#gdacclient-class)
+
+The last ERDDAP request made.
