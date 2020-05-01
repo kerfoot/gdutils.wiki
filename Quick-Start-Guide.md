@@ -44,7 +44,7 @@ For those familiar with ERDDAP's advanced search functionality, this search fetc
 
 An additional query is performed for each Dataset ID returned from the above query to fetch the time, latitude, longitude and WMO ID for each profile and the results are merged into a pandas DataFrame available in the client.[datasets]() property:
 
-    client.datasets.info()
+    > client.datasets.info()
     <class 'pandas.core.frame.DataFrame'>
     RangeIndex: 557 entries, 0 to 556
     Data columns (total 26 columns):
