@@ -16,8 +16,7 @@
     + [plot_datasets_calendar()](#plot_datasets_calendar)
     + [plot_dataset_profiles_calendar()](#plot_dataset_profiles_calendar)
 + [Properties](#properties)
-    + [datasets_info](#datasets_info)
-    + [datasets_summaries](#datasets_summaries)
+    + [datasets](#datasets)
     + [datasets_profiles](#datasets_profiles)
     + [datasets_days](#datasets_days)
     + [dataset_ids](#dataset_ids)
@@ -237,60 +236,45 @@ Plot the heatmap profiles/day calendar for the specified dataset:
 
 ## Properties
 
-### _datasets_info_
+### _datasets_
 [top](#gdacclient-class)
 
-Pandas DataFrame containing results from the ERDDAP server's advanced search:
+Pandas DataFrame containing results from the ERDDAP server's advanced search along with number of profiles, time and geospatial coverages:
 
-    client.datasets_info.info()
-    <class 'pandas.core.frame.DataFrame'>
-    RangeIndex: 671 entries, 0 to 670
-    Data columns (total 14 columns):
-    #   Column           Non-Null Count  Dtype
-    ---  ------           --------------  -----
-    0   subset           671 non-null    object
-    1   tabledap         671 non-null    object
-    2   make_a_graph     671 non-null    object
-    3   files            0 non-null      float64
-    4   title            671 non-null    object
-    5   summary          671 non-null    object
-    6   fgdc             671 non-null    object
-    7   iso_19115        671 non-null    object
-    8   info             671 non-null    object
-    9   background_info  671 non-null    object
-    10  rss              671 non-null    object
-    11  email            671 non-null    object
-    12  institution      671 non-null    object
-    13  dataset_id       671 non-null    object
-    dtypes: float64(1), object(13)
-    memory usage: 73.5+ KB
-
-### _datasets_summaries_
-[top](#gdacclient-class)
-
-Pandas DataFrame containing the summary of each dataset returned by [client.search_datasets()](#search_datasets):
-
-    client.datasets_summaries.info()
+    > client.datasets.info()
     <class 'pandas.core.frame.DataFrame'>
     RangeIndex: 557 entries, 0 to 556
-    Data columns (total 13 columns):
-    #   Column          Non-Null Count  Dtype
-    ---  ------          --------------  -----
-    0   glider          557 non-null    object
-    1   dataset_id      557 non-null    object
-    2   wmo_id          557 non-null    object
-    3   start_date      557 non-null    datetime64[ns, UTC]
-    4   end_date        557 non-null    datetime64[ns, UTC]
-    5   deployment_lat  557 non-null    float64
-    6   deployment_lon  557 non-null    float64
-    7   lat_min         557 non-null    float64
-    8   lat_max         557 non-null    float64
-    9   lon_min         557 non-null    float64
-    10  lon_max         557 non-null    float64
-    11  num_profiles    557 non-null    int64
-    12  days            557 non-null    int64
-    dtypes: datetime64[ns, UTC](2), float64(6), int64(2), object(3)
-    memory usage: 56.7+ KB
+    Data columns (total 26 columns):
+     #   Column           Non-Null Count  Dtype
+    ---  ------           --------------  -----
+     0   dataset_id       557 non-null    object
+     1   glider           557 non-null    object
+     2   wmo_id           557 non-null    object
+     3   start_date       557 non-null    datetime64[ns, UTC]
+     4   end_date         557 non-null    datetime64[ns, UTC]
+     5   deployment_lat   557 non-null    float64
+     6   deployment_lon   557 non-null    float64
+     7   lat_min          557 non-null    float64
+     8   lat_max          557 non-null    float64
+     9   lon_min          557 non-null    float64
+     10  lon_max          557 non-null    float64
+     11  num_profiles     557 non-null    int64
+     12  days             557 non-null    int64
+     13  subset           557 non-null    object
+     14  tabledap         557 non-null    object
+     15  make_a_graph     557 non-null    object
+     16  files            0 non-null      float64
+     17  title            557 non-null    object
+     18  summary          557 non-null    object
+     19  fgdc             557 non-null    object
+     20  iso_19115        557 non-null    object
+     21  info             557 non-null    object
+     22  background_info  557 non-null    object
+     23  rss              557 non-null    object
+     24  email            557 non-null    object
+     25  institution      557 non-null    object
+    dtypes: datetime64[ns, UTC](2), float64(7), int64(2), object(15)
+    memory usage: 113.3+ KB
 
 ### _datasets_profiles_
 [top](#gdacclient-class)
