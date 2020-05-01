@@ -41,7 +41,7 @@ You are now connected to the server but you need to perform a dataset search in 
 
 ## Methods
 
-### _search_datasets_
+### _search_datasets()_
 [top](#gdacclient-class)
 
 Advanced search of the ERDDAP server for glider datasets.  All real-time datasets are returned if no arguments are specified.  Use the search_for='SEARCH_PARAMETER' argument for a free text search, i.e.:
@@ -72,7 +72,7 @@ i.e.:
  
 The results of the search are stored in [client.datasets_info](#datasets_info).  Only the datasets returned by the search are available for subsequent methods.
 
-### _get_glider_datasets_
+### _get_glider_datasets()_
 [top](#gdacclient-class)
 
 Returns a DataFrame containing the dataset summary for each dataset gathered by the specified glider name:
@@ -107,22 +107,22 @@ Returns a DataFrame containing the dataset summary for each dataset gathered by 
     dtypes: datetime64[ns, UTC](2), float64(6), int64(2), object(3)
     memory usage: 648.0+ bytes
 
-### _get_deployments_calendar_
+### _get_deployments_calendar()_
 [top](#gdacclient-class)
 
 Returns a DataFrame containing the number of deployments per month (__columns__) for every year (__index__) spanning the search results.  If a year is specified, the DataFrame contains the number of deployments per day (__columns__) for each month (__index__) in the year.
 
-### _get_glider_days_calendar_
+### _get_glider_days_calendar()_
 [top](#gdacclient-class)
 
 Returns a DataFrame containing the number of glider days per month (__columns__) for every year (__index__) spanning the search results.  If a year is specified, the DataFrame contains the number of glider days per day (__columns__) for each month (__index__) in the year.
 
-### _get_profiles_calendar_
+### _get_profiles_calendar()_
 [top](#gdacclient-class)
 
 Returns a DataFrame containing the number of profiles per month (__columns__) for every year (__index__) spanning the search results.  If a year is specified, the DataFrame contains the number of profiles per day (__columns__) for each month (__index__) in the year.
 
-### _get_dataset_info_
+### _get_dataset_info()_
 [top](#gdacclient-class)
 
 Shortcut method to return the entry from [client.datasets_info](#datasets_info) corresponding the specified dataset_id:
@@ -144,7 +144,7 @@ Shortcut method to return the entry from [client.datasets_info](#datasets_info) 
     institution     Rutgers University
     dataset_id      ru29-20191010T1932
 
-### _get_dataset_profiles_
+### _get_dataset_profiles()_
 [top](#gdacclient-class)
 
 Fetch the metadata for each profile contained in the dataset identified by the dataset id:
@@ -164,7 +164,7 @@ Fetch the metadata for each profile contained in the dataset identified by the d
     2019-10-31 08:10:10+00:00   17.983430 -63.964960         353 4802960
     [353 rows x 4 columns]
 
-### _get_dataset_time_coverage_
+### _get_dataset_time_coverage()_
 [top](#gdacclient-class)
 
 Get the start date, end date and wmo id (if specified) for the dataset specified by the dataset id:
@@ -176,10 +176,38 @@ Get the start date, end date and wmo id (if specified) for the dataset specified
     wmo_id                          4801524
     Name: 371, dtype: object
 
-### _get_dataset_time_series_
+### _get_dataset_time_series()_
 [top](#gdacclient-class)
 
-### _plot_yearly_totals_
+Load the time-series for the specified variables into a DataFrame indexed by precise_time.  The depth variable is always included in the resulting DataFrame.
+
+    > ru29_datasets = client.get_glider_datasets('ru29')
+    
+    > ru29_datasets[['dataset_id', 'num_profiles']]
+               dataset_id  num_profiles
+    0  ru29-20150623T1046           542
+    1  ru29-20161105T0131           986
+    2  ru29-20180812T0220           957
+    3  ru29-20190906T1535           484
+    4  ru29-20191010T1932           354
+    
+    > dataset_id = ru29_datasets.iloc[0]['dataset_id']
+    
+    > data = client.get_dataset_time_series(dataset_id, ['profile_id', 'temperature'])
+    data.info()
+    <class 'pandas.core.frame.DataFrame'>
+    Index: 118631 entries, 2015-06-23T10:55:27Z to 2016-03-31T09:55:57Z
+    Data columns (total 3 columns):
+     #   Column       Non-Null Count   Dtype
+    ---  ------       --------------   -----
+     0   depth        77416 non-null   float64
+     1   profile_id   118631 non-null  int64
+     2   temperature  77406 non-null   float64
+    dtypes: float64(2), int64(1)
+    memory usage: 3.6+ MB
+
+
+### _plot_yearly_totals()_
 [top](#gdacclient-class)
 
 Display bar chart plots of total number of datasets, glider days and profiles, grouped by year:
@@ -189,7 +217,7 @@ Display bar chart plots of total number of datasets, glider days and profiles, g
 
 ![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/yearly_totals.png)
 
-### _plot_datasets_calendar_
+### _plot_datasets_calendar()_
 [top](#gdacclient-class)
 
 Display the total number of datasets, glider days or profiles, grouped by year and month.
@@ -226,7 +254,7 @@ You can also create the same image types as above but specify the year, i.e.: 20
 
 ![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/profiles_in_year.png)
 
-### _plot_dataset_profiles_calendar_
+### _plot_dataset_profiles_calendar()_
 [top](#gdacclient-class)
 
 Plot the heatmap profiles/day calendar for the specified dataset:
