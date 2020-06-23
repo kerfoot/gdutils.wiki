@@ -69,8 +69,8 @@ i.e.:
       }
 
     > client.search_datasets(**kw)
- 
-The results of the search are stored in [client.datasets_info](#datasets_info).  Only the datasets returned by the search are available for subsequent methods.
+
+The details of the searches performed are [discussed here](https://github.com/kerfoot/gdutils/wiki/Quick-Start-Guide#querying-glider-dac-datasets). The results of the searches are joined on dataset ID and are stored in [client.datasets](#datasets).  Only the datasets returned by the search are available for subsequent methods.
 
 ### _get_glider_datasets()_
 [top](#gdacclient-class)
