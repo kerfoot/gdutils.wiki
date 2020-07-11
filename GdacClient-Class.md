@@ -60,15 +60,15 @@ or a dictionary of any/all of the following keys mapped to a value:
 
 i.e.:
 
-    > kw = {'min_lon': -72.0,
-            'max_lon': -69.0,
-            'min_lat': 38.0,
-            'max_lat': 41.0,
-            'min_time': '2016-07-10T00:00:00Z',
-            'max_time': '2017-02-10T00:00:00Z',
+    > parameters = {'min_lon': -72.0,
+                    'max_lon': -69.0,
+                    'min_lat': 38.0,
+                    'max_lat': 41.0,
+                    'min_time': '2016-07-10T00:00:00Z',
+                    'max_time': '2017-02-10T00:00:00Z',
       }
 
-    > client.search_datasets(**kw)
+    > client.search_datasets(params=parameters)
 
 The details of the searches performed are [discussed here](https://github.com/kerfoot/gdutils/wiki/Quick-Start-Guide#querying-glider-dac-datasets). The results of the searches are joined on dataset ID and are stored in [client.datasets](#datasets).  Only the datasets returned by the search are available for subsequent methods.
 
