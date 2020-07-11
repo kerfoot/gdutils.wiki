@@ -5,9 +5,9 @@ This page presents a detailed explanation and discussion of the core [pandas Dat
 The data structures are transformed through indexing and the [DataFrame.groupby()](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html?highlight=groupby#pandas.DataFrame.groupby) method, followed by one or more [operators](https://pandas.pydata.org/pandas-docs/stable/user_guide/groupby.html) and, finally, unstacking the resulting data frame.
 
 # Contents
-+ [GdacClient.datasets_days]()
-+ [GdacClient.datasets_profiles]()
-+ [GdacClient.daily_profile_positions]()
++ [GdacClient.datasets_days](#datasets_days)
++ [GdacClient.datasets_profiles](#datasets_profiles)
++ [GdacClient.daily_profile_positions](#daily_profile_positions)
 
 ## datasets_days
 
