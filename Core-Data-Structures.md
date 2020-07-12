@@ -2,7 +2,7 @@
 
 This page presents a detailed explanation and discussion of the core [pandas DataFrames](https://pandas.pydata.org/docs/reference/frame.html) stored and used internally by the [GdacClient Class](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class) to create calendars and plot track maps.
 
-The data structures are transformed through indexing and the [DataFrame.groupby()](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html?highlight=groupby#pandas.DataFrame.groupby) method, followed by one or more [operators](https://pandas.pydata.org/pandas-docs/stable/user_guide/groupby.html) and, finally, unstacking the resulting data frame.
+The data structures are transformed through indexing and the [DataFrame.groupby()](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html?highlight=groupby#pandas.DataFrame.groupby) method, followed by one or more [operators](https://pandas.pydata.org/pandas-docs/stable/user_guide/groupby.html) and, finally, unstacking the resulting data frame to create the [calendars](#calendars).
 
 # Contents
 + [GdacClient.datasets_days](#datasets_days)
@@ -67,7 +67,7 @@ DataFrame containing the date, dataset_id, average latitude and longitude positi
 
 ## Calendars
 
-The primary data structure returned by a number of GdacClient properties and methods is single or multi indexed DataFrame containing the number of deployments, glider days or profiles in a given year, month and day.
+The primary data structure returned by a number of GdacClient properties and methods is single or multi-indexed DataFrame containing the number of deployments, glider days or profiles in a given year, month and day. The following calendar is returned by any of the __*ymd*__
 
 |day       |     1 |     2 |     3 |     4 |  ...|     28|     29|     30|     31|
 |----------|-------:|-------:|-------:|-------:|-----:|-------:|-------:|-------:|-------:|
@@ -85,3 +85,26 @@ The primary data structure returned by a number of GdacClient properties and met
 |     5    |    6.0|    6.0|    6.0|    7.0|  ...|  201.0|  187.0|  170.0|  152.0|
 |     6    |  151.0|  168.0|  181.0|  197.0|  ...|  326.0|  350.0|  337.0|    NaN|
 |     7    |  322.0|  237.0|  139.0|  186.0|  ...|    NaN|    NaN|    NaN|    NaN|
+
+## Calendars
+
+The following properties and methods return calendar:
+
+### Properties
+
++ [ymd_profiles_calendar]()
++ [ym_profiles_calendar]()
++ [md_profiles_calendar]()
++ [ymd_glider_days_calendar]()
++ [ym_glider_days_calendar]()
++ [md_glider_days_calendar]()
++ [ymd_deployments_calendar]()
++ [ym_glider_days_calendar]()
++ [md_glider_days_calendar]()
+
+### Methods
+ 
++ [get_dataset_ymd_profiles_calendar]()
++ [get_dataset_ym_profiles_calendar]()
++ [get_dataset_md_profiles_calendar]()
+
