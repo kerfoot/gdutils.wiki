@@ -67,7 +67,7 @@ DataFrame containing the date, dataset_id, average latitude and longitude positi
 
 ## Calendars
 
-The primary data structure returned by a number of GdacClient properties and methods is single or multi-indexed DataFrame containing the number of deployments, glider days or profiles in a given year, month and day. The following calendar is returned by any of the __*ymd*__
+The primary data structure returned by a number of GdacClient properties and methods is single or multi-indexed DataFrame containing the number of deployments, glider days or profiles in a given year, month and day.
 
 |day       |     1 |     2 |     3 |     4 |  ...|     28|     29|     30|     31|
 |----------|-------:|-------:|-------:|-------:|-----:|-------:|-------:|-------:|-------:|
