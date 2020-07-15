@@ -88,7 +88,7 @@ The primary data structure returned by a number of GdacClient properties and met
 
 ## Calendars
 
-The following properties and methods return calendar:
+The following properties and methods return calendar DataFrames which are the input for [plot_calendar](https://github.com/kerfoot/gdutils/blob/master/gdutils/plot/__init__.py#L21):
 
 ### Properties
 
