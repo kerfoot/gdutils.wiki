@@ -5,9 +5,6 @@
 + [Methods](#methods)
     + [search_datasets()](#search_datasets)
     + [get_glider_datasets()](#get_glider_datasets)
-    + [get_deployments_calendar()](#get_deployments_calendar)
-    + [get_glider_days_calendar()](#get_glider_days_calendar)
-    + [get_profiles_calendar()](#get_profiles_calendar)
     + [get_dataset_info()](#get_dataset_info)
     + [get_dataset_profiles()](#get_dataset_profiles)
     + [get_dataset_time_coverage()](#get_dataset_time_coverage)
@@ -23,10 +20,19 @@
     + [gliders](#gliders)
     + [profiles_per_yyyymmdd](#profiles_per_yyyymmdd)
     + [profiles_per_year](#profiles_per_year)
+    + [ymd_profiles_calendar](#ymd_profiles_calendar)
+    + [ym_profiles_calendar](#ym_profiles_calendar)
+    + [md_profiles_calendar](#md_profiles_calendar)
     + [glider_days_per_yyyymmdd](#glider_days_per_yyyymmdd)
     + [glider_days_per_year](#glider_days_per_year)
+    + [ymd_glider_days_calendar](#ymd_glider_days_calendar)
+    + [ym_glider_days_calendar](#ym_glider_days_calendar)
+    + [md_glider_days_calendar](#md_glider_days_calendar)
     + [deployments_per_yyyymmdd](#deployments_per_yyyymmdd)
     + [deployments_per_year](#deployments_per_year)
+    + [ymd_deployments_calendar](#ymd_glider_days_calendar)
+    + [ym_deployments_calendar](#ym_glider_days_calendar)
+    + [md_deployments_calendar](#md_glider_days_calendar)
     + [yearly_counts](#yearly_counts)
     + [e](#e)
     + [last_request](#last_request)
@@ -106,21 +112,6 @@ Returns a DataFrame containing the dataset summary for each dataset gathered by 
     12  days            5 non-null      int64
     dtypes: datetime64[ns, UTC](2), float64(6), int64(2), object(3)
     memory usage: 648.0+ bytes
-
-### _get_deployments_calendar()_
-[top](#gdacclient-class)
-
-Returns a DataFrame containing the number of deployments per month (__columns__) for every year (__index__) spanning the search results.  If a year is specified, the DataFrame contains the number of deployments per day (__columns__) for each month (__index__) in the year.
-
-### _get_glider_days_calendar()_
-[top](#gdacclient-class)
-
-Returns a DataFrame containing the number of glider days per month (__columns__) for every year (__index__) spanning the search results.  If a year is specified, the DataFrame contains the number of glider days per day (__columns__) for each month (__index__) in the year.
-
-### _get_profiles_calendar()_
-[top](#gdacclient-class)
-
-Returns a DataFrame containing the number of profiles per month (__columns__) for every year (__index__) spanning the search results.  If a year is specified, the DataFrame contains the number of profiles per day (__columns__) for each month (__index__) in the year.
 
 ### _get_dataset_info()_
 [top](#gdacclient-class)
@@ -216,53 +207,6 @@ Display bar chart plots of total number of datasets, glider days and profiles, g
     > plt.show()
 
 ![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/yearly_totals.png)
-
-### _plot_datasets_calendar()_
-[top](#gdacclient-class)
-
-Display the total number of datasets, glider days or profiles, grouped by year and month.
-
-    > ax = client.plot_datasets_calendar(calendar_type='datasets')
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/datasets_calendar.png)
-
-    > ax = client.plot_datasets_calendar(calendar_type='days')
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/days_calendar.png)
-
-    > ax = client.plot_datasets_calendar(calendar_type='profiles')
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/profiles_calendar.png)
-
-You can also create the same image types as above but specify the year, i.e.: 2018:
-
-    > ax = client.plot_datasets_calendar(calendar_type='datasets', year=2018)
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/datasets_in_year.png)
-
-    > ax = client.plot_datasets_calendar(calendar_type='days', year=2018)
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/glider_days_in_year.png)
-
-    > ax = client.plot_datasets_calendar(calendar_type='profiles', year=2018)
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/profiles_in_year.png)
-
-### _plot_dataset_profiles_calendar()_
-[top](#gdacclient-class)
-
-Plot the heatmap profiles/day calendar for the specified dataset:
-
-    > client.plot_dataset_profiles_calendar('ru29-20161105T0131')
-    > plt.show()
-
-![dataset profiles](https://github.com/kerfoot/gdutils/blob/master/img/dataset_profiles.png)
 
 ## Properties
 
@@ -365,6 +309,21 @@ Series containing cumulative profile counts for all searched datasets, grouped b
     2020     34505.0
     dtype: float64
 
+### _ymd_profiles_calendar_
+[top](#gdacclient-class)
+
+Returns a profiles [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar]().  The DataFrame has a (year, month) MultiIndex with columns corresponding to the days of the month.
+
+### _ym_profiles_calendar_
+[top](#gdacclient-class)
+
+Returns a profiles [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar]().  The DataFrame has a year Index with columns corresponding to the numeric months.
+
+### _md_profiles_calendar_
+[top](#gdacclient-class)
+
+Returns a profiles [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar]().  The DataFrame has a month Index with columns corresponding to the days of the month.
+
 ### _glider_days_per_yyyymmdd_
 [top](#gdacclient-class)
 
@@ -375,6 +334,21 @@ Same as client.[profiles_per_yyyymmdd](#profiles_per_yyyymmdd) but for glider da
 
 Same as client.[profiles_per_year](#profiles_per_year) but for glider days.
 
+### _ymd_glider_days_calendar_
+[top](#gdacclient-class)
+
+Returns a glider days [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar]().  The DataFrame has a (year, month) MultiIndex with columns corresponding to the days of the month.
+
+### _ym_glider_days_calendar_
+[top](#gdacclient-class)
+
+Returns a glider days [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar]().  The DataFrame has a year Index with columns corresponding to the numeric months.
+
+### _md_glider_days_calendar_
+[top](#gdacclient-class)
+
+Returns a glider days [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar]().  The DataFrame has a month Index with columns corresponding to the days of the month.
+
 ### _deployments_per_yyyymmdd_
 [top](#gdacclient-class)
 
@@ -384,6 +358,21 @@ Same as client.[profiles_per_yyyymmdd](#profiles_per_yyyymmdd) but for deploymen
 [top](#gdacclient-class)
 
 Same as client.[profiles_per_year](#profiles_per_year) but for deployments.
+
+### _ymd_deployments_calendar_
+[top](#gdacclient-class)
+
+Returns a deployments [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar]().  The DataFrame has a (year, month) MultiIndex with columns corresponding to the days of the month.
+
+### _ym_deployments_calendar_
+[top](#gdacclient-class)
+
+Returns a deployments [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar]().  The DataFrame has a year Index with columns corresponding to the numeric months.
+
+### _md_deployments_calendar_
+[top](#gdacclient-class)
+
+Returns a deployments [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar]().  The DataFrame has a month Index with columns corresponding to the days of the month.
 
 ### _yearly_counts_
 [top](#gdacclient-class)
