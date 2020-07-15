@@ -10,8 +10,6 @@
     + [get_dataset_time_coverage()](#get_dataset_time_coverage)
     + [get_dataset_time_series()](#get_dataset_time_series)
     + [plot_yearly_totals()](#plot_yearly_totals)
-    + [plot_datasets_calendar()](#plot_datasets_calendar)
-    + [plot_dataset_profiles_calendar()](#plot_dataset_profiles_calendar)
 + [Properties](#properties)
     + [datasets](#datasets)
     + [datasets_profiles](#datasets_profiles)
