@@ -83,56 +83,56 @@ The majority of the [properties](https://github.com/kerfoot/gdutils/wiki/GdacCli
 
 ## Visualizing Search Results
 
-Once we've retrieved the results of our search, we can use a few built-in methods to generate some plots describing the dataset inventory as well as the coverages the datasets provide.  First up is to take a look at the number of deployments, glider days and profiles, grouped by year:
+Once the search is completed, we can access the following properties to retrieve a calendar for plotting:
+
++ [ymd_profiles_calendar](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#ymd_profiles_calendar): Profile counts organized by year, month and day.
++ [ym_profiles_calendar](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#ym_profiles_calendar): Profile counts organized by year and month.
++ [md_profiles_calendar](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#md_profiles_calendar): Profile counts organized by month and day of the month
++ [ymd_glider_days_calendar](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#ymd_glider_days_calendar): Glider day counts organized by year, month and day.
++ [ym_glider_days_calendar](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#ym_glider_days_calendar): Glider day counts organized by year and month.
++ [md_glider_days_calendar](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#md_glider_days_calendar): Glider day counts organized by month and day of the month
++ [ymd_deployments_calendar](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#ymd_deployments_calendar): Deployment counts organized by year, month and day.
++ [ym_glider_days_calendar](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#ym_deployments_calendar): Deployment counts organized by year and month.
++ [md_glider_days_calendar](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#md_deployments_calendar): Deployment counts organized by month and day of the month.
+
+These properties store a calendar DataFrame that is the first argument to the [plot_calendar]() function.  This function creates a heatmap displaying the calendar.  For example, let's look at the distribution of deployments grouped by year and month:
+
+    > from gdutils.plot import plot_calendar
+    > import matplotlib.pyplot as plt
+    > calendar = client.ym_deployments_calendar
+    > fig, ax = plt.subplots(figsize=(8., 8.))
+    > plot_calendar(calendar, ax=ax)
+    > ax.invert_yaxis()
+    > plot.show()
+
+![ym_datasets](https://github.com/kerfoot/gdutils/blob/master/img/ym_datasets.png)
+
+or the number of glider days in each month:
+
+    > calendar = client.ym_glider_days_calendar
+    > fig, ax = plt.subplots(figsize=(8., 8.))
+    > plot_calendar(calendar, ax=ax)
+    > ax.invert_yaxis()
+    > plot.show()
+
+![ym_glider_days](https://github.com/kerfoot/gdutils/blob/master/img/ym_glider_days.png)
+
+or the number of profiles in each month:
+
+    > calendar = client.ym_glider_days_calendar
+    > fig, ax = plt.subplots(figsize=(8., 8.))
+    > plot_calendar(calendar, ax=ax)
+    > ax.invert_yaxis()
+    > plot.show()
+
+![ym_profiles](https://github.com/kerfoot/gdutils/blob/master/img/ym_profiles.png)
+
+Finally, we can summarize the number of deployments, glider days and profiles by year:
 
     > client.plot_yearly_totals()
     > plt.show()
 
 ![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/yearly_totals.png)
 
-Now that we know the yearly distribution, let's look closer at the total number of datasets grouped by year and month.
-
-    > ax = client.plot_datasets_calendar(calendar_type='datasets')
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/datasets_calendar.png)
-
-or the total number of glider days grouped by year and month.
-
-    > ax = client.plot_datasets_calendar(calendar_type='days')
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/days_calendar.png)
-
-or the total number of profile grouped by year and month.
-
-    > ax = client.plot_datasets_calendar(calendar_type='profiles')
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/profiles_calendar.png)
-
-We can also create the same image types as above, but within a specific year, i.e.: 2018:
-
-    > ax = client.plot_datasets_calendar(calendar_type='datasets', year=2018)
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/datasets_in_year.png)
-
-    > ax = client.plot_datasets_calendar(calendar_type='days', year=2018)
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/glider_days_in_year.png)
-
-    > ax = client.plot_datasets_calendar(calendar_type='profiles', year=2018)
-    > plt.show()
-
-![datasets calendar](https://github.com/kerfoot/gdutils/blob/master/img/profiles_in_year.png)
-
-And, finally, we can see the calendar of available profiles/day for a particular dataset:
-
-    > client.plot_dataset_profiles_calendar('ru29-20161105T0131')
-    > plt.show()
-
-![dataset profiles](https://github.com/kerfoot/gdutils/blob/master/img/dataset_profiles.png)
 
 This quick introduction provides a look at some of the higher-level functionality provided by [gdutils](https://github.com/kerfoot/gdutils), [pandas](https://pandas.pydata.org/), [erddapy](https://ioos.github.io/erddapy/) and [seaborn](http://seaborn.pydata.org/).
