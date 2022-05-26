@@ -50,7 +50,7 @@ You are now connected to the server but you need to perform a dataset search in 
 
 Advanced search of the ERDDAP server for glider datasets.  All real-time datasets are returned if no arguments are specified.  Use the search_for='SEARCH_PARAMETER' argument for a free text search, i.e.:
 
-    client.search_datasets(search_for='ru28')
+    > client.search_datasets(search_for='ru28')
 
 or a dictionary of any/all of the following keys mapped to a value:
 
@@ -62,14 +62,14 @@ or a dictionary of any/all of the following keys mapped to a value:
 + min_time
 + max_time
 
-i.e.:
+For this discussion, we will select all deployments from the 2021 Atlantic Hurricane season:
 
-    > parameters = {'min_lon': -72.0,
-                    'max_lon': -69.0,
-                    'min_lat': 38.0,
-                    'max_lat': 41.0,
-                    'min_time': '2016-07-10T00:00:00Z',
-                    'max_time': '2017-02-10T00:00:00Z',
+    > parameters = {'min_lon': -98.0,
+                    'max_lon': -60.0,
+                    'min_lat': 15.0,
+                    'max_lat': 48.0,
+                    'min_time': '2021-06-01T00:00:00Z',
+                    'max_time': '2021-11-30T00:00:00Z',
       }
 
     > client.search_datasets(params=parameters)
