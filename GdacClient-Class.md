@@ -251,7 +251,7 @@ Pandas DataFrame containing results from the ERDDAP server's advanced search alo
 ### _datasets_profiles_
 [top](#gdacclient-class)
 
-DataFrame containing daily profile counts for each dataset, indexed by date.
+DataFrame containing daily profile counts for each dataset, grouped by and indexed by date.
 
 ### _datasets_days_
 [top](#gdacclient-class)
