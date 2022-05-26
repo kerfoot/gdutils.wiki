@@ -79,7 +79,7 @@ The details of the searches performed are [discussed here](https://github.com/ke
 ### _get_glider_datasets()_
 [top](#gdacclient-class)
 
-Returns a DataFrame containing the dataset summary for each dataset gathered by the specified glider name:
+Returns a DataFrame containing the dataset summaries for each dataset with the specified glider name:
 
     > client.get_glider_datasets('ru29')
     glider          dataset_id   wmo_id  ...     lon_max num_profiles  days
@@ -91,25 +91,37 @@ Returns a DataFrame containing the dataset summary for each dataset gathered by 
 
     > client.get_glider_datasets('ru29').info()
     <class 'pandas.core.frame.DataFrame'>
-    RangeIndex: 5 entries, 0 to 4
-    Data columns (total 13 columns):
-    #   Column          Non-Null Count  Dtype
-    ---  ------          --------------  -----
-    0   glider          5 non-null      object
-    1   dataset_id      5 non-null      object
-    2   wmo_id          5 non-null      object
-    3   start_date      5 non-null      datetime64[ns, UTC]
-    4   end_date        5 non-null      datetime64[ns, UTC]
-    5   deployment_lat  5 non-null      float64
-    6   deployment_lon  5 non-null      float64
-    7   lat_min         5 non-null      float64
-    8   lat_max         5 non-null      float64
-    9   lon_min         5 non-null      float64
-    10  lon_max         5 non-null      float64
-    11  num_profiles    5 non-null      int64
-    12  days            5 non-null      int64
-    dtypes: datetime64[ns, UTC](2), float64(6), int64(2), object(3)
-    memory usage: 648.0+ bytes
+    Index: 2 entries, ru28-20190717T1522 to ru28-20190926T1413
+    Data columns (total 25 columns):
+     #   Column           Non-Null Count  Dtype              
+    ---  ------           --------------  -----              
+     0   glider           2 non-null      object             
+     1   wmo_id           2 non-null      object             
+     2   start_date       2 non-null      datetime64[ns, UTC]
+     3   end_date         2 non-null      datetime64[ns, UTC]
+     4   deployment_lat   2 non-null      float64            
+     5   deployment_lon   2 non-null      float64            
+     6   lat_min          2 non-null      float64            
+     7   lat_max          2 non-null      float64            
+     8   lon_min          2 non-null      float64            
+     9   lon_max          2 non-null      float64            
+     10  num_profiles     2 non-null      int64              
+     11  days             2 non-null      int64              
+     12  subset           2 non-null      object             
+     13  tabledap         2 non-null      object             
+     14  make_a_graph     2 non-null      object             
+     15  files            2 non-null      object             
+     16  title            2 non-null      object             
+     17  summary          2 non-null      object             
+     18  fgdc             2 non-null      object             
+     19  iso_19115        2 non-null      object             
+     20  info             2 non-null      object             
+     21  background_info  2 non-null      object             
+     22  rss              2 non-null      object             
+     23  email            2 non-null      object             
+     24  institution      2 non-null      object             
+    dtypes: datetime64[ns, UTC](2), float64(6), int64(2), object(15)
+    memory usage: 416.0+ bytes
 
 ### _get_dataset_info()_
 [top](#gdacclient-class)
