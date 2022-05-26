@@ -122,19 +122,17 @@ This search returns a pandas DataFrame containing 85 deployments:
 ### _get_glider_datasets()_
 [top](#gdacclient-class)
 
-Returns a DataFrame containing the dataset summaries for each dataset with the specified glider name:
+Returns a DataFrame containing the dataset summaries for each dataset with the specified glider name. Only deployments that were returned in the [search_datasets()](#search_datasets) are searched.
 
     > client.get_glider_datasets('ru29')
-    glider          dataset_id   wmo_id  ...     lon_max num_profiles  days
-    0   ru29  ru29-20150623T1046  3801501  ...   13.591760          542   282
-    1   ru29  ru29-20161105T0131  5801907  ...  115.174304          986   237
-    2   ru29  ru29-20180812T0220  2801900  ...   82.981280          957    82
-    3   ru29  ru29-20190906T1535  4802960  ...  -63.409517          484    26
-    4   ru29  ru29-20191010T1932  4802960  ...  -63.376345          354    21
+                       glider   wmo_id  ...                                              email         institution
+    dataset_id                          ...                                                                       
+    ru29-20210630T1343   ru29  4802960  ...  https://gliders.ioos.us/erddap/subscriptions/a...  Rutgers University
+    ru29-20210908T1943   ru29  4802960  ...  https://gliders.ioos.us/erddap/subscriptions/a...  Rutgers University
 
     > client.get_glider_datasets('ru29').info()
     <class 'pandas.core.frame.DataFrame'>
-    Index: 2 entries, ru28-20190717T1522 to ru28-20190926T1413
+    Index: 2 entries, ru29-20210630T1343 to ru29-20210908T1943
     Data columns (total 25 columns):
      #   Column           Non-Null Count  Dtype              
     ---  ------           --------------  -----              
