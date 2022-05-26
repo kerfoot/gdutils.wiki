@@ -37,7 +37,13 @@
 
 ## Instantiation
 
-Create an instance of the client using:
+Python's logging package is used for logging. Set up logging first:
+
+    > log_level = getattr(logging, 'INFO')
+    > log_format = '%(asctime)s:%(module)s:%(levelname)s:%(message)s [line %(lineno)d]'
+    > logging.basicConfig(format=log_format, level=log_level)
+
+Next, create an instance of the client using:
 
     > client = GdacClient()
 
