@@ -213,41 +213,34 @@ Fetch the metadata (midpoint time, latitude, longitude, etc.) for each profile c
 Get the start date, end date and wmo id (if specified) for the dataset specified by the dataset id:
 
     > client.get_dataset_time_coverage('ru29-20191010T1932')
-    dataset_id          sp028-20141210T1741
-    start_date    2014-12-10 19:01:45+00:00
-    end_date      2015-03-31 15:35:26+00:00
-    wmo_id                          4801524
-    Name: 371, dtype: object
+
+    start_date    2021-06-30 13:57:39+00:00
+    end_date      2021-07-14 14:37:17+00:00
+    wmo_id                          4802960
+    Name: ru29-20210630T1343, dtype: object
 
 ### _get_dataset_time_series()_
 [top](#gdacclient-class)
 
-Load the time-series for the specified variables into a DataFrame indexed by precise_time.  The depth variable is always included in the resulting DataFrame.
+Load the time-series for the specified variables into a DataFramee.  The depth variable is always included in the resulting DataFrame.
 
-    > ru29_datasets = client.get_glider_datasets('ru29')
+    > dataset_id = 'ru29-20210630T1343'
     
-    > ru29_datasets[['dataset_id', 'num_profiles']]
-               dataset_id  num_profiles
-    0  ru29-20150623T1046           542
-    1  ru29-20161105T0131           986
-    2  ru29-20180812T0220           957
-    3  ru29-20190906T1535           484
-    4  ru29-20191010T1932           354
-    
-    > dataset_id = ru29_datasets.iloc[0]['dataset_id']
-    
-    > data = client.get_dataset_time_series(dataset_id, ['profile_id', 'temperature'])
-    data.info()
-    <class 'pandas.core.frame.DataFrame'>
-    Index: 118631 entries, 2015-06-23T10:55:27Z to 2016-03-31T09:55:57Z
-    Data columns (total 3 columns):
-     #   Column       Non-Null Count   Dtype
-    ---  ------       --------------   -----
-     0   depth        77416 non-null   float64
-     1   profile_id   118631 non-null  int64
-     2   temperature  77406 non-null   float64
-    dtypes: float64(2), int64(1)
-    memory usage: 3.6+ MB
+    > client.get_dataset_time_series(dataset_id, ['profile_id', 'temperature'])
+                          temperature      depth  profile_id
+    precise_time                                            
+    2021-06-30T13:48:09Z      28.1448   4.065410  1625061473
+    2021-06-30T13:48:21Z      28.1430   5.864502  1625061473
+    2021-06-30T13:48:33Z      28.1412   8.031343  1625061473
+    2021-06-30T13:48:45Z      28.1307  10.287616  1625061473
+    2021-06-30T13:48:57Z      28.1309  12.712833  1625061473
+                               ...        ...         ...
+    2021-07-14T14:42:26Z      28.2271   6.043429  1626270703
+    2021-07-14T14:42:28Z          NaN        NaN  1626270703
+    2021-07-14T14:42:38Z      28.2462   4.472950  1626270703
+    2021-07-14T14:42:47Z          NaN        NaN  1626270703
+    2021-07-14T14:42:50Z      28.2589   2.932278  1626270703
+    [127797 rows x 3 columns]
 
 
 ### _plot_yearly_totals()_
