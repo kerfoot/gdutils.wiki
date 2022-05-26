@@ -82,6 +82,43 @@ For this discussion, we will select all deployments from the 2021 Atlantic Hurri
 
 The details of the searches performed are [discussed here](https://github.com/kerfoot/gdutils/wiki/Quick-Start-Guide#querying-glider-dac-datasets). The results of the searches are joined on dataset ID and are stored in [client.datasets](#datasets).  Only the datasets returned by the search are available for subsequent methods.
 
+This search returns a pandas DataFrame containing 85 deployments:
+
+    > client.datasets.info()
+
+    <class 'pandas.core.frame.DataFrame'>
+    Index: 85 entries, angus-20211110T0000 to usf-stella-20210702T1200
+    Data columns (total 25 columns):
+     #   Column           Non-Null Count  Dtype              
+    ---  ------           --------------  -----              
+     0   glider           85 non-null     object             
+     1   wmo_id           85 non-null     object             
+     2   start_date       85 non-null     datetime64[ns, UTC]
+     3   end_date         85 non-null     datetime64[ns, UTC]
+     4   deployment_lat   85 non-null     float64            
+     5   deployment_lon   85 non-null     float64            
+     6   lat_min          85 non-null     float64            
+     7   lat_max          85 non-null     float64            
+     8   lon_min          85 non-null     float64            
+     9   lon_max          85 non-null     float64            
+     10  num_profiles     85 non-null     int64              
+     11  days             85 non-null     int64              
+     12  subset           85 non-null     object             
+     13  tabledap         85 non-null     object             
+     14  make_a_graph     85 non-null     object             
+     15  files            85 non-null     object             
+     16  title            85 non-null     object             
+     17  summary          85 non-null     object             
+     18  fgdc             85 non-null     object             
+     19  iso_19115        85 non-null     object             
+     20  info             85 non-null     object             
+     21  background_info  85 non-null     object             
+     22  rss              85 non-null     object             
+     23  email            85 non-null     object             
+     24  institution      85 non-null     object             
+    dtypes: datetime64[ns, UTC](2), float64(6), int64(2), object(15)
+    memory usage: 19.8+ KB
+
 ### _get_glider_datasets()_
 [top](#gdacclient-class)
 
