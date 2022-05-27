@@ -9,6 +9,9 @@
     + [get_dataset_profiles()](#get_dataset_profiles)
     + [get_dataset_time_coverage()](#get_dataset_time_coverage)
     + [get_dataset_time_series()](#get_dataset_time_series)
+    + [get_dataset_ymd_profiles_calendar](#get_dataset_ymd_profiles_calendar)
+    + [get_dataset_ym_profiles_calendar](#get_dataset_ym_profiles_calendar)
+    + [get_dataset_md_profiles_calendar](#get_dataset_md_profiles_calendar)
     + [plot_yearly_totals()](#plot_yearly_totals)
 + [Properties](#properties)
     + [datasets](#datasets)
@@ -243,6 +246,21 @@ Load the time-series for the specified variables into a DataFramee.  The depth v
     [127797 rows x 3 columns]
 
 
+### _get_dataset_ymd_profiles_calendar()_
+[top](#gdacclient-class)
+
+Return the year/month/day profiles calendar for the specified dataset_id, which must have been returned by [client.search_datasets()](#search_datasets). A [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar](#plot_calendar) is returned.
+
+### _get_dataset_ym_profiles_calendar()_
+[top](#gdacclient-class)
+
+Return the year/month profiles calendar for the specified dataset_id, which must have been returned by [client.search_datasets()](#search_datasets). A [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar](#plot_calendar) is returned.
+
+### _get_dataset_md_profiles_calendar()_
+[top](#gdacclient-class)
+
+Return the month/day profiles calendar for the specified dataset_id, which must have been returned by [client.search_datasets()](#search_datasets). A [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar](#plot_calendar) is returned.
+
 ### _plot_yearly_totals()_
 [top](#gdacclient-class)
 
@@ -357,7 +375,7 @@ Series containing cumulative profile counts for all searched datasets, grouped b
 ### _ymd_profiles_calendar_
 [top](#gdacclient-class)
 
-Returns a profiles [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar]().  The DataFrame has a (year, month) MultiIndex with columns corresponding to the days of the month.
+Returns a profiles [calendar](https://github.com/kerfoot/gdutils/wiki/Core-Data-Structures#calendars) DataFrame suitable for plotting via [plot_calendar](#plot_calendar).  The DataFrame has a (year, month) MultiIndex with columns corresponding to the days of the month.
 
 ### _ym_profiles_calendar_
 [top](#gdacclient-class)
