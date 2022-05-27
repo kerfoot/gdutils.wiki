@@ -104,7 +104,7 @@ The following properties and methods return calendar DataFrames which are the in
 
 ### Methods
  
-+ [get_dataset_ymd_profiles_calendar]()
-+ [get_dataset_ym_profiles_calendar]()
-+ [get_dataset_md_profiles_calendar]()
++ [get_dataset_ymd_profiles_calendar()](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#get_dataset_ymd_profiles_calendar)
++ [get_dataset_ym_profiles_calendar()](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#get_dataset_ym_profiles_calendar)
++ [get_dataset_md_profiles_calendar()](https://github.com/kerfoot/gdutils/wiki/GdacClient-Class#get_dataset_md_profiles_calendar)
 
